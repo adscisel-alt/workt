@@ -1,0 +1,864 @@
+{
+  "id": "egipt_poselstwo",
+  "order": 1,
+  "title": "Bogini w podróży",
+  "subtitle": "Poselstwo króla Mitanni do faraona Nebmaatre",
+  "era": "Egipt · Teby · 36. rok panowania Amenhotepa III (ok. połowy XIV w. p.n.e.)",
+  "summary": "Jako młody pisarz-tłumacz przeprowadź poselstwo z Mitanni przez Ipet-resyt (Luksor) i Ipet-isut (Karnak) aż przed tron króla w pałacu „Dom Radości”. Scenariusz osnuty wokół autentycznego listu amarneńskiego EA 23.",
+  "world": "res://worlds/thebes/thebes.tscn",
+
+  "player": { "name": "Hori", "look": "pisarz", "spawn": "luksor_przystan" },
+
+  "scores": [
+    { "id": "wiedza", "name": "Wiedza", "max": 28 },
+    { "id": "dyplomacja", "name": "Dyplomacja", "max": 9 }
+  ],
+
+  "ranks": [
+    { "min": 0, "title": "Uczeń szkoły pisarzy", "text": "Poselstwo dotarło do króla, ale wiele szczegółów umknęło twojej uwadze. Wróć do Teb w trybie swobodnego zwiedzania." },
+    { "min": 15, "title": "Pisarz listów", "text": "Solidna robota: znasz już drogę między świątyniami i podstawy dworskiego obyczaju." },
+    { "min": 25, "title": "Pisarz królewski", "text": "Tłumaczysz pewnie, a miasto Amona znasz jak własną paletę pisarską." },
+    { "min": 32, "title": "Tłumacz Domu Radości", "text": "Niemal bezbłędnie. Poseł Mane chętnie zabrałby cię w następną podróż do Mitanni." }
+  ],
+
+  "intro": [
+    {
+      "kicker": "Teby (Waset) · rok 36 panowania Nebmaatre · czwarty miesiąc peret, dzień 1",
+      "title": "Bogini w podróży",
+      "text": [
+        "Do południowej przystani Waset przybił statek z dalekiej północy. Przypłynął nim [b]Keliya[/b], poseł [b]Tuszratty, króla Mitanni[/b]. Wiezie glinianą tabliczkę z listem do faraona oraz niezwykłego gościa: posąg bogini [b]Szauszki z Niniwy[/b].",
+        "Jesteś [b]Horim[/b], młodym pisarzem kancelarii królewskiej. Znasz akadyjski — język, w którym piszą do siebie królowie. Dziś to ty przeprowadzisz poselstwo przez miasto Amona aż przed tron króla."
+      ]
+    },
+    {
+      "kicker": "Zanim zaczniesz",
+      "title": "Co tu jest prawdą?",
+      "text": [
+        "List Tuszratty istnieje naprawdę — badacze oznaczają go symbolem [b]EA 23[/b]. Egipska adnotacja na tabliczce datuje jego przybycie właśnie na rok 36, czwarty miesiąc peret, dzień 1.",
+        "Twoja postać, przebieg misji i rozmowy są [b]fikcją[/b] dopisaną do tego źródła. W każdej chwili możesz sprawdzić granicę między jednym a drugim: [b]Tab → Kodeks → „Fakty a fikcja”[/b]."
+      ]
+    },
+    {
+      "kicker": "Jak grać",
+      "title": "Szlak, stacje wiedzy, rozmowy",
+      "text": [
+        "[b]Złoty szlak[/b] na ziemi i znacznik na kompasie prowadzą do bieżącego celu.\n[b]Świetliste znaczniki[/b] to stacje wiedzy — podejdź i naciśnij [b]E[/b]. Każda trafia do kodeksu; przy niektórych czeka pytanie kontrolne.\nW rozmowach wybierasz odpowiedzi klawiszami [b]1–4[/b]. Uważne zwiedzanie pomaga odpowiadać trafnie — a to liczy się na audiencji.",
+        "[b]WASD[/b] ruch · [b]Shift[/b] bieg · [b]mysz[/b] kamera · [b]E[/b] interakcja · [b]Tab[/b] kodeks · [b]G[/b] szlak · [b]Esc[/b] pauza"
+      ],
+      "button": "Zaczynamy"
+    }
+  ],
+
+  "intro_free": [
+    {
+      "kicker": "Zwiedzanie swobodne",
+      "title": "Teby za Amenhotepa III",
+      "text": [
+        "Bez celów i bez pośpiechu: odwiedź 18 stacji wiedzy rozmieszczonych w Ipet-resyt (Luksor), na drodze procesyjnej, w Ipet-isut (Karnak) i na zachodnim brzegu Nilu.",
+        "Na drugi brzeg przeprawisz się łodzią z nabrzeża przed Ipet-isut. Miasto jest [b]skompresowane[/b]: w rzeczywistości z Luksoru do Karnaku jest ok. 2,7 km."
+      ]
+    }
+  ],
+
+  "objectives": [
+    {
+      "id": "mane", "title": "Zgłoś się do posła Mane",
+      "text": "Mane, wysłannik faraona, czeka na nabrzeżu obok statku z Mitanni.",
+      "target": "npc:mane", "done_when": ["talked_mane"]
+    },
+    {
+      "id": "keliya", "title": "Powitaj posła Keliyę",
+      "text": "Poznaj gościa i treść listu, który będziesz tłumaczyć przed królem.",
+      "target": "npc:keliya", "done_when": ["talked_keliya"]
+    },
+    {
+      "id": "blogoslawienstwo", "title": "Ipet-resyt: zapowiedz gościa kapłanom Amona",
+      "text": "Przejdź przez budowaną kolumnadę na dziedziniec słoneczny i odszukaj kapłana Neferhotepa.",
+      "target": "npc:kaplan_luksor", "done_when": ["blessing"]
+    },
+    {
+      "id": "droga", "title": "Idź drogą procesyjną do Ipet-isut",
+      "text": "Szlak barki Amona prowadzi przez miasto na północ, do południowego pylonu wielkiej świątyni.",
+      "target": "anchor:karnak_pylon_pd", "reach_radius": 9, "done_when": ["reach:karnak_pylon_pd"]
+    },
+    {
+      "id": "dary", "title": "Kancelaria: zgłoś wykaz darów",
+      "text": "Pisarz skarbca Dżehutimes urzęduje w budynku z portykiem przy świętym jeziorze (furta we wschodnim murze dziedzińca południowego).",
+      "target": "npc:skarbnik", "done_when": ["gifts_recorded"]
+    },
+    {
+      "id": "pieczec", "title": "Uzyskaj pieczęć wezyra",
+      "text": "Wezyr Ramose musi zatwierdzić audiencję. Stoi w portyku kancelarii.",
+      "target": "npc:wezyr", "done_when": ["seal"]
+    },
+    {
+      "id": "przeprawa", "title": "Przepraw się przez Nil",
+      "text": "Wyjdź przez dziedziniec obelisków i wielki pylon na zachód, do nabrzeża. Łódź zabierze cię do przystani pałacowej.",
+      "target": "travel:prom_karnak", "done_when": ["travel:prom_karnak"]
+    },
+    {
+      "id": "brama", "title": "Dom Radości: okaż pieczęć przy bramie",
+      "text": "Strażnik bramy pałacowej zapowie poselstwo.",
+      "target": "npc:straznik", "done_when": ["gate_open"]
+    },
+    {
+      "id": "audiencja", "title": "Stań przed królem",
+      "text": "Sala audiencyjna leży na osi bramy. Mane i Keliya już czekają. Przetłumacz list Tuszratty.",
+      "target": "npc:krol", "done_when": ["audience_done"]
+    },
+    {
+      "id": "side_luksor", "optional": true, "title": "Poznaj Ipet-resyt (3 stacje wiedzy)",
+      "show_when": ["talked_mane"], "done_when": ["station:kolumnada", "station:dziedziniec", "station:narodziny"]
+    },
+    {
+      "id": "side_droga", "optional": true, "title": "Zatrzymaj się przy stacji barki i na targu",
+      "show_when": ["blessing"], "done_when": ["station:barka", "station:targ"]
+    },
+    {
+      "id": "side_karnak", "optional": true, "title": "Poznaj Ipet-isut (4 stacje wiedzy)",
+      "show_when": ["reach:karnak_pylon_pd"], "done_when": ["station:ipet_isut", "station:pylon3", "station:obeliski", "station:jezioro"]
+    },
+    {
+      "id": "side_kolosy", "optional": true, "title": "Zachodni brzeg: obejrzyj kolosy króla",
+      "show_when": ["travel:prom_karnak"], "done_when": ["station:kolosy"]
+    }
+  ],
+
+  "stations": [
+    {
+      "id": "waset", "anchor": "luksor_przystan", "offset": [9, 0, 7.5], "category": "Miasto",
+      "title": "Waset — miasto nad Nilem",
+      "text": [
+        "Egipcjanie nazywali to miasto [b]Waset[/b] — „Miasto Berła”. Grecy nazwą je później Tebami, a jego ruiny leżą dziś w obrębie Luksoru, około 800 km na południe od Morza Śródziemnego.",
+        "Nil płynie tu z południa na północ. Na [b]wschodnim brzegu[/b] stoją świątynie Amona i samo miasto; [b]zachodni brzeg[/b] to kraina nekropolii, świątyń grobowych — i pałacu króla.",
+        "Rok egipski liczył 365 dni: trzy pory roku ([b]achet[/b] — wylew, [b]peret[/b] — „wschodzenie”, zima, [b]szemu[/b] — żniwa) po cztery miesiące po 30 dni oraz 5 dni dodatkowych. Daty zapisywano jako rok panowania króla, miesiąc pory roku i dzień."
+      ],
+      "fact": "Kalendarz „wędrował” względem pór roku, bo nie znał dnia przestępnego — pora „wylewu” tylko okresowo pokrywała się z rzeczywistym wylewem Nilu.",
+      "quiz": {
+        "question": "Ile pór roku miał egipski kalendarz?",
+        "answers": ["Dwie", "Trzy", "Cztery"], "correct": 1,
+        "explain": "Achet, peret i szemu — każda po cztery miesiące po 30 dni; do tego 5 dni dodatkowych."
+      }
+    },
+    {
+      "id": "mitanni", "anchor": "luksor_nabrzeze_dary", "offset": [3.2, 0, 3.4], "category": "Dyplomacja",
+      "title": "Mitanni — sojusznik z północy",
+      "text": [
+        "[b]Mitanni[/b] było królestwem ludności mówiącej po hurycku, położonym w północnej Syrii i południowo-wschodniej Anatolii. Jego stolicą było Waszukanni — miasto, którego położenia do dziś nie ustalono.",
+        "Sojusz z Egiptem umacniały małżeństwa. W 10. roku panowania Amenhotep III poślubił [b]Giluchepę[/b], córkę króla Szuttarny II — pamiątkowe skarabeusze podają, że przybyła z orszakiem 317 kobiet. Około roku 36 jego żoną została [b]Taduchepa[/b], córka Tuszratty.",
+        "W liście EA 23 Tuszratta nazywa więc faraona „bratem” i „zięciem”, a siebie — jego „teściem”."
+      ],
+      "fact": "Losy Tuszratty były burzliwe: po najazdach hetyckich został zamordowany przez spiskowców, którym przewodził jeden z jego synów.",
+      "note": "Pisownia imion (Giluchepa, Taduchepa, Tuszratta) jest spolszczeniem form używanych w literaturze; w źródłach klinowych zapis bywa różny.",
+      "quiz": {
+        "question": "Z iloma kobietami w orszaku przybyła do Egiptu księżniczka Giluchepa (wg skarabeuszy pamiątkowych)?",
+        "answers": ["17", "117", "317"], "correct": 2,
+        "explain": "Skarabeusze wydane w 10. roku panowania Amenhotepa III wymieniają 317 kobiet z pałacu króla Mitanni."
+      }
+    },
+    {
+      "id": "kolumnada", "anchor": "luksor_kolumnada", "category": "Architektura",
+      "title": "Kolumnada procesyjna",
+      "text": [
+        "Budowę świątyni rozpoczął Amenhotep III. Jej reprezentacyjnym wejściem miała być [b]kolumnada procesyjna[/b]: korytarz obramiony 14 kolumnami o kapitelach w kształcie papirusu.",
+        "Król nie doczekał ukończenia dekoracji. Reliefy na ścianach — z etapami święta Opet — wykonano dopiero za [b]Tutanchamona[/b]; jego imiona zastąpiono potem imionami Horemheba.",
+        "[b]Wielki pylon, dziedziniec, kolosy i dwa obeliski[/b], które dziś otwierają świątynię, dobuduje dopiero Ramzes II, około stu lat po wydarzeniach scenariusza. Dlatego w grze ich nie ma."
+      ],
+      "fact": "Jeden z obelisków Ramzesa II stoi dziś w Paryżu na placu Zgody: zdjęto go w 1831 r., a ustawiono na nowym miejscu w 1836 r.",
+      "note": "Rusztowania, rampa i nieukończone mury pokazują budowę POGLĄDOWO. Nie wiemy, jak dokładnie wyglądał plac budowy w roku 36.",
+      "quiz": {
+        "question": "Kto dobudował do świątyni pylon i obeliski, których w grze jeszcze nie ma?",
+        "answers": ["Hatszepsut", "Ramzes II", "Nektanebo I"], "correct": 1,
+        "explain": "Ramzes II (XIX dynastia) dodał pierwszy pylon, dziedziniec, kolosy i parę obelisków."
+      }
+    },
+    {
+      "id": "dziedziniec", "anchor": "luksor_dziedziniec", "category": "Religia",
+      "title": "Dziedziniec słoneczny i święto Opet",
+      "text": [
+        "Egipska nazwa świątyni to [b]ipet resyt[/b] — „Południowe Sanktuarium”. Otwarty dziedziniec otoczony podwójnymi rzędami kolumn należy do pierwotnego założenia Amenhotepa III.",
+        "Raz w roku, w drugim miesiącu pory achet, przybywała tu z Karnaku procesja z barkami [b]Amona-Re, jego małżonki Mut i ich syna Chonsu[/b]. To [b]święto Opet[/b] odnawiało siły boga i króla — potwierdzało, że władca posiada królewskie [b]ka[/b], boską siłę życiową.",
+        "Część badaczy uważa dlatego, że świątynia była poświęcona przede wszystkim odnowieniu władzy królewskiej, a nie zwykłemu kultowi jednego bóstwa. Inne opisy mówią po prostu o świątyni triady tebańskiej."
+      ],
+      "fact": "Za Totmesa III święto trwało 11 dni; za Ramzesa III — już 24, a potem 27. Ile trwało za Amenhotepa III, źródła, z których korzystaliśmy, nie podają.",
+      "quiz": {
+        "question": "Co — według opisu święta Opet — było jego głównym sensem?",
+        "answers": ["Pogrzeb króla", "Odnowienie sił boga i potwierdzenie królewskiego ka", "Początek żniw"], "correct": 1,
+        "explain": "Procesja z Karnaku do Luksoru odnawiała siły Amona-Re i potwierdzała boską legitymację władcy."
+      }
+    },
+    {
+      "id": "narodziny", "anchor": "luksor_sanktuarium", "category": "Religia",
+      "title": "Za tymi drzwiami: boskie narodziny króla",
+      "text": [
+        "Dalej wolno wejść tylko kapłanom. Za salą kolumnową leżą ciemne pomieszczenia wewnętrzne z kaplicami zbudowanymi przez Amenhotepa III.",
+        "Król kazał tu przedstawić swoje [b]boskie narodziny[/b]: jego prawdziwym ojcem miał być sam Amon, który przybrał postać Totmesa IV i spłodził dziecko z królową [b]Mutemują[/b]. Taka opowieść czyniła z faraona syna boga — i uzasadniała jego władzę.",
+        "Gwiaździste stropy, które widzisz w portykach, to motyw nieba znany z egipskich świątyń i grobowców."
+      ],
+      "note": "Wnętrza sanktuarium nie są w grze odtworzone. Dokładnego rozmieszczenia scen narodzin nie weryfikowaliśmy."
+    },
+    {
+      "id": "sfinksy", "anchor": "droga_sfinksy", "category": "Miasto",
+      "title": "Droga procesyjna",
+      "text": [
+        "Świątynie w Luksorze i Karnaku łączyła droga procesyjna długości około [b]2,7 km[/b]. Według części opisów wytyczył ją właśnie Amenhotep III; ostateczny kształt — aleję obstawioną sfinksami — nadał jej dopiero [b]Nektanebo I[/b] (XXX dynastia, IV w. p.n.e.), ponad tysiąc lat później.",
+        "Współcześnie doliczono się przy niej 1057 posągów: 807 sfinksów i 250 figur z głową barana — zwierzęcia Amona."
+      ],
+      "note": "W grze droga jest wielokrotnie skrócona, a rozmieszczenie sfinksów jest UMOWNE. Nie wiemy, czy i gdzie stały przy niej sfinksy w czasach Amenhotepa III."
+    },
+    {
+      "id": "barka", "anchor": "droga_stacja_barki", "category": "Religia",
+      "title": "Stacja barki",
+      "text": [
+        "Egipscy bogowie podróżowali w [b]barkach[/b]. Posąg bóstwa, ukryty w zasłoniętej kapliczce pośrodku łodzi, kapłani nieśli na drążkach na ramionach.",
+        "Przy drodze między Karnakiem a Luksorem ustawiono [b]sześć kaplic-stacji[/b], w których barki odpoczywały podczas procesji. Samo święto Opet odbywało się różnie: posągi wędrowały lądem albo płynęły Nilem na wielkiej łodzi rzecznej Amona zwanej [b]Userhat[/b]."
+      ],
+      "fact": "Najstarsze znane przedstawienia święta Opet pochodzą z tzw. Czerwonej Kaplicy królowej Hatszepsut w Karnaku.",
+      "note": "Kiosk i barka w grze to rekonstrukcja poglądowa — nie odtwarzają konkretnego zabytku.",
+      "quiz": {
+        "question": "Jak posąg boga pokonywał drogę podczas procesji?",
+        "answers": ["Jechał na rydwanie", "Niesiono go w barce na drążkach", "Prowadzono go pieszo, odsłoniętego"], "correct": 1,
+        "explain": "Posąg ukryty w kapliczce na przenośnej barce nieśli kapłani; po drodze barka odpoczywała w kaplicach-stacjach."
+      }
+    },
+    {
+      "id": "targ", "anchor": "targ", "category": "Życie codzienne",
+      "title": "Targ bez monet",
+      "text": [
+        "W Egipcie Nowego Państwa nie było monet. Towary [b]wymieniano na towary[/b], a ich wartość porównywano w jednostkach wagi metalu.",
+        "Taką jednostką był [b]deben[/b] — w Nowym Państwie około 90–95 gramów — dzielący się na dziesięć [b]kite[/b]. „Tyle a tyle debenów miedzi” było więc ceną, choć nikt nie musiał kłaść miedzi na wagę: wystarczyło zestawić rzeczy o tej samej łącznej wartości."
+      ],
+      "fact": "Za XIX dynastii pewną niewolnicę wyceniono na 4 debeny i 1 kite srebra — a zapłacono naczyniami z brązu, miedzią, lnianymi szatami, kocem i garnkiem miodu.",
+      "note": "Sam targ (kramy, towary) to scenka poglądowa.",
+      "quiz": {
+        "question": "Czym był deben?",
+        "answers": ["Monetą z wizerunkiem króla", "Jednostką wagi służącą do porównywania wartości", "Podatkiem od zboża"], "correct": 1,
+        "explain": "Deben (ok. 90–95 g) był jednostką wagi; wartość towarów wyrażano wagą metalu, zwykle miedzi lub srebra."
+      }
+    },
+    {
+      "id": "ipet_isut", "anchor": "karnak_pylon_pd", "offset": [4.5, 0, 6], "category": "Religia",
+      "title": "Ipet-isut — „Najbardziej Wybrane z Miejsc”",
+      "text": [
+        "Przed tobą największy zespół świątynny Egiptu, dzisiejszy [b]Karnak[/b]. Jego egipska nazwa, [b]Ipet-isut[/b], znaczy „Najbardziej Wybrane z Miejsc”. Panem tego domu jest [b]Amon-Re[/b], głowa triady tebańskiej, do której należą też bogini Mut i ich syn Chonsu.",
+        "Świątynię rozbudowywało wielu władców, każdy dodając własne pylony, dziedzińce i obeliski. Dlatego Karnak z czasów Amenhotepa III różni się od tego, który oglądają dzisiejsi turyści.",
+        "Najsłynniejszej części — [b]Wielkiej Sali Hypostylowej[/b] ze 134 kolumnami — jeszcze nie ma. Zbuduje ją Seti I, a dekorację dokończy Ramzes II."
+      ],
+      "note": "Układ Karnaku w grze jest mocno uproszczony: pokazujemy oś główną z dwoma pylonami, dziedziniec obelisków, oś południową i święte jezioro.",
+      "quiz": {
+        "question": "Czego w Karnaku za Amenhotepa III jeszcze NIE było?",
+        "answers": ["Świętego jeziora", "Obelisków Hatszepsut", "Wielkiej Sali Hypostylowej"], "correct": 2,
+        "explain": "Wielką Salę Hypostylową (134 kolumny) zbudował Seti I, a ukończył Ramzes II — w XIX dynastii."
+      }
+    },
+    {
+      "id": "pylon3", "anchor": "karnak_pylon", "category": "Architektura",
+      "title": "Wielka brama Nebmaatre",
+      "text": [
+        "Ten pylon — dziś nazywany [b]trzecim[/b] — wzniósł Amenhotep III. Za jego czasów była to nowa, okazała brama świątyni Amona od strony rzeki.",
+        "Król chwalił się nią na steli: „bardzo wielka brama przed Amonem-Re”, obita złotem, a jej [b]maszty flagowe[/b] „lśnią ku niebu, okute elektrum” — stopem złota i srebra.",
+        "Kolejne pylony, stojące dziś bliżej Nilu, są późniejsze: drugi zbudował Horemheb, a pierwszy — nigdy nieukończony — pochodzi dopiero z czasów XXX dynastii."
+      ],
+      "fact": "Pylon to brama flankowana dwiema masywnymi wieżami o pochylonych ścianach. W pionowych wnękach fasady ustawiano wysokie maszty z proporcami."
+    },
+    {
+      "id": "obeliski", "anchor": "karnak_obeliski", "category": "Architektura",
+      "title": "Obeliski Totmesa I i Hatszepsut",
+      "text": [
+        "Na dziedzińcu między pylonami stoją obeliski [b]Totmesa I[/b] — zachowany ma 21,2 m wysokości i waży blisko 150 ton.",
+        "Za następnym pylonem widać wyższe: parę obelisków królowej [b]Hatszepsut[/b]. Miały prawie 30 metrów i ważyły ponad 320 ton każdy — w swoim czasie były najwyższe na świecie. Jeden stoi do dziś; drugi leży strzaskany nad świętym jeziorem.",
+        "Obelisk wykuwano z jednego bloku kamienia. Jego ostrosłupowy wierzchołek nazywa się piramidionem."
+      ],
+      "note": "Złocone wierzchołki obelisków w grze są dopowiedzeniem plastycznym — nie znaleźliśmy potwierdzenia dla tych konkretnych obelisków.",
+      "quiz": {
+        "question": "Jak wysoki jest zachowany obelisk Hatszepsut w Karnaku?",
+        "answers": ["Około 12 m", "Około 21 m", "Prawie 30 m"], "correct": 2,
+        "explain": "Około 29,5 m; obelisk Totmesa I ma 21,2 m."
+      }
+    },
+    {
+      "id": "jezioro", "anchor": "karnak_jezioro", "category": "Religia",
+      "title": "Święte jezioro",
+      "text": [
+        "W świętym jeziorze kapłani [b]oczyszczali się[/b] przed odprawianiem obrzędów w świątyni.",
+        "Jezioro w Karnaku wykopano lub powiększono za Hatszepsut i Totmesa III; o tym ostatnim czytamy, że kazał wykopać święte jezioro o wymiarach 250 na 400 stóp — to około 76 na 122 metry."
+      ],
+      "note": "W grze jezioro jest znacznie mniejsze, a jego położenie względem świątyni — przybliżone."
+    },
+    {
+      "id": "kancelaria", "anchor": "kancelaria", "category": "Pismo",
+      "title": "Listy królów",
+      "text": [
+        "Królowie Bliskiego Wschodu pisali do siebie [b]pismem klinowym na glinianych tabliczkach[/b], po [b]akadyjsku[/b] — w języku, który był wówczas językiem dyplomacji. Tytułowali się wzajemnie „braćmi”.",
+        "W 1887 r. w Tell el-Amarna znaleziono archiwum takiej korespondencji: dziś znamy [b]382 tabliczki[/b], z czego 350 to listy. Stąd nazwa: [b]listy amarneńskie[/b] (skrót EA). Od Tuszratty z Mitanni pochodzi kilkanaście z nich; jeden napisał nie po akadyjsku, lecz po hurycku.",
+        "Amenhotepa III nazywano w tych listach imieniem tronowym Neb-Maat-Re — w zapisie klinowym [b]Nimmureja[/b] lub Nibmuareja. Egipscy pisarze dopisywali czasem na tabliczkach własne adnotacje tuszem, pismem [b]hieratycznym[/b]."
+      ],
+      "fact": "Hieratyka to uproszczona, kursywna odmiana pisma egipskiego: pisano nią tuszem, trzcinowym pędzelkiem, na papirusie, drewnie i skorupach naczyń.",
+      "note": "„Kancelaria przy Karnaku” to FIKCJA scenariusza. Archiwum odkryto w Amarnie — późniejszej stolicy Echnatona, syna Amenhotepa III.",
+      "quiz": {
+        "question": "W jakim języku królowie epoki brązu prowadzili korespondencję dyplomatyczną?",
+        "answers": ["Po egipsku, hieroglifami", "Po akadyjsku, pismem klinowym", "Po grecku"], "correct": 1,
+        "explain": "Akadyjski był językiem dyplomacji; pisano pismem klinowym na glinianych tabliczkach."
+      }
+    },
+    {
+      "id": "nil", "anchor": "karnak_przystan", "offset": [5, 0, -6], "category": "Miasto",
+      "title": "Przez rzekę",
+      "text": [
+        "Po drugiej stronie Nilu, u stóp gór, leży zachodnia część Teb: nekropolie, świątynie grobowe władców — i pałac Amenhotepa III.",
+        "Pałac łączył z rzeką system kanałów zakończony wielkim sztucznym basenem portowym, zwanym dziś [b]Birket Habu[/b]. Zbudowano go w ostatnim dziesięcioleciu panowania króla; jedno z opracowań podaje jego powierzchnię na 364 hektary."
+      ],
+      "note": "W grze przeprawa trwa chwilę, a basen portowy jest niewielki. Rzeczywista skala tego założenia była wielokrotnie większa."
+    },
+    {
+      "id": "kolosy", "anchor": "kolosy", "category": "Architektura",
+      "title": "Kolosy króla",
+      "text": [
+        "Dwa siedzące posągi [b]Amenhotepa III[/b] strzegły wejścia do jego świątyni grobowej — największego takiego założenia w Tebach. Razem z kamiennymi podstawami mają około 18 metrów; każdy waży szacunkowo 720 ton.",
+        "Wykuto je z [b]kwarcytu[/b] z kamieniołomów el-Gabal el-Ahmar w okolicach dzisiejszego Kairu — około 675 km stąd. Przy nogach króla wyrzeźbiono mniejsze postacie: żonę [b]Teje[/b] i matkę [b]Mutemuję[/b].",
+        "Dla tej świątyni i dla okręgu bogini Mut w Karnaku król zamówił setki posągów lwiogłowej [b]Sechmet[/b] — różne opracowania podają od ok. 570 do 730."
+      ],
+      "fact": "Świątynia za kolosami niemal całkowicie zniknęła. Nowsze badania wiążą jej zniszczenie z trzęsieniem ziemi około 1200 r. p.n.e. Nazwę „Kolosy Memnona” nadali posągom dopiero Grecy.",
+      "note": "Pylon za kolosami i szpaler posągów Sechmet to bryły UMOWNE — nie rekonstrukcja planu świątyni.",
+      "quiz": {
+        "question": "Skąd pochodzi kamień, z którego wykuto kolosy?",
+        "answers": ["Z gór tuż za świątynią", "Z Asuanu na południu", "Z okolic dzisiejszego Kairu, ok. 675 km stąd"], "correct": 2,
+        "explain": "Kwarcyt z el-Gabal el-Ahmar koło dzisiejszego Kairu."
+      }
+    },
+    {
+      "id": "malkata", "anchor": "malkata_brama", "offset": [2, 0, 5.5], "category": "Miasto",
+      "title": "Per-Hai — „Dom Radości”",
+      "text": [
+        "Pałac Amenhotepa III nosił nazwę [b]Per-Hai[/b], „Dom Radości”; dziś to stanowisko Malkata. Budowę zaczęto około 11. roku panowania; król przeniósł się tu na stałe około roku 29. Była to największa rezydencja królewska w Egipcie.",
+        "Inaczej niż świątynie „na wieczność”, pałac wzniesiono głównie z [b]suszonej cegły mułowej[/b]. W jego obrębie znajdowały się pałace mieszkalne, sale audiencyjne, świątynia Amona, sala świąteczna, wille dostojników i mieszkania służby.",
+        "Tutaj król obchodził swoje jubileusze — [b]święta sed[/b] — w latach 30., 34. i 37. panowania."
+      ],
+      "note": "Pałac w grze to jedna sala audiencyjna z dziedzińcem — poglądowy wycinek rozległego kompleksu, a nie jego plan."
+    },
+    {
+      "id": "malowidla", "anchor": "malkata_malowidla", "category": "Architektura",
+      "title": "Malowany pałac",
+      "text": [
+        "Ściany, stropy i posadzki pałacu pokrywały [b]malowidła[/b]: kwiaty, trzciny i zwierzęta na mokradłach oraz wzory geometryczne z rozetami. Stropy podpierały zdobne [b]drewniane kolumny[/b] malowane na podobieństwo lilii.",
+        "W sypialni króla strop zdobiły wizerunki bogini-sępa Nechbet."
+      ],
+      "note": "Posadzka z sadzawką i wzory na ścianach w grze są STYLIZACJĄ inspirowaną tym opisem — nie kopią zachowanych malowideł."
+    },
+    {
+      "id": "ea23", "anchor": "malkata_kapliczka", "offset": [1.6, 0, 1.8], "category": "Dyplomacja",
+      "title": "List EA 23: bogini w podróży",
+      "text": [
+        "W krótkim liście Tuszratta przytacza słowa samej bogini: [i]„Tak mówi Szauszka z Niniwy, pani wszystkich krajów: Pragnę udać się do Egiptu, kraju, który kocham, a potem powrócić”[/i]. Prosi też, by „brat” uczcił ją [i]„dziesięć razy bardziej niż poprzednio”[/i] — posąg gościł już w Egipcie za czasów ojca Tuszratty.",
+        "Egipska adnotacja datuje przybycie listu na [b]rok 36, czwarty miesiąc zimy (peret), dzień 1[/b].",
+        "Po co bogini przyjechała? Długo sądzono, że miała [b]uzdrowić[/b] schorowanego króla. Amerykański asyriolog William Moran zauważył jednak, że list o chorobie nie wspomina — bogini mogła raczej [b]błogosławić małżeństwu[/b] faraona z Taduchepą, tak jak wcześniej z Giluchepą."
+      ],
+      "fact": "List kończy się życzeniem: „Niech Szauszka, pani nieba, strzeże nas, mojego brata i mnie, przez 100 000 lat”.",
+      "note": "Cytaty podajemy w przekładzie własnym z angielskiego tłumaczenia W. L. Morana (The Amarna Letters, 1992). Zamknięta kapliczka w grze to dopowiedzenie — nie wiemy, jak wyglądał posąg."
+    }
+  ],
+
+  "npcs": [
+    {
+      "id": "mane", "name": "Mane, poseł faraona", "look": "urzednik", "anchor": "luksor_mane",
+      "hide_when": ["travel:prom_karnak"],
+      "dialogues": [
+        { "id": "mane_czeka", "if": ["talked_mane"] },
+        { "id": "mane_start" }
+      ]
+    },
+    {
+      "id": "keliya", "name": "Keliya, poseł króla Mitanni", "look": "mitanni", "anchor": "luksor_keliya",
+      "hide_when": ["travel:prom_karnak"],
+      "dialogues": [
+        { "id": "keliya_po", "if": ["talked_keliya"] },
+        { "id": "keliya_start", "if": ["talked_mane"] },
+        { "id": "keliya_przed" }
+      ]
+    },
+    {
+      "id": "budowniczy", "name": "Nacht, nadzorca robót", "look": { "base": "urzednik", "hold": "staff", "collar": "none", "skin": 3 }, "anchor": "luksor_budowniczy",
+      "dialogues": [ { "id": "budowniczy" } ]
+    },
+    {
+      "id": "kaplan_luksor", "name": "Neferhotep, kapłan Amona", "look": "arcykaplan", "anchor": "luksor_kaplan",
+      "dialogues": [
+        { "id": "kaplan_po", "if": ["blessing"] },
+        { "id": "kaplan_start", "if": ["talked_mane"] },
+        { "id": "kaplan_przed" }
+      ]
+    },
+    {
+      "id": "kaplan_barki", "name": "Kapłan-tragarz barki", "look": "kaplan", "anchor": "droga_kaplan_barki",
+      "dialogues": [ { "id": "kaplan_barki" } ]
+    },
+    {
+      "id": "kupiec", "name": "Handlarka z targu", "look": { "base": "kobieta", "skin": 1 }, "anchor": "targ_kupiec",
+      "dialogues": [ { "id": "kupiec" } ]
+    },
+    {
+      "id": "skarbnik", "name": "Dżehutimes, pisarz skarbca", "look": { "base": "pisarz", "skin": 2, "collar": "blue" }, "anchor": "kancelaria_skarbnik",
+      "dialogues": [
+        { "id": "skarbnik_po", "if": ["gifts_recorded"] },
+        { "id": "skarbnik_start", "if": ["talked_mane"] },
+        { "id": "skarbnik_przed" }
+      ]
+    },
+    {
+      "id": "wezyr", "name": "Wezyr Ramose", "look": "wezyr", "anchor": "kancelaria_wezyr",
+      "hide_when": ["travel:prom_karnak"],
+      "dialogues": [
+        { "id": "wezyr_po", "if": ["seal"] },
+        { "id": "wezyr_start", "if": ["gifts_recorded"] },
+        { "id": "wezyr_przed" }
+      ]
+    },
+    {
+      "id": "przewoznik", "name": "Przewoźnik", "look": "przewoznik", "anchor": "karnak_przewoznik", "offset": [0, 0, 2.2], "solid": false
+    },
+    {
+      "id": "przewoznik_zach", "name": "Przewoźnik", "look": "przewoznik", "anchor": "malkata_przewoznik", "offset": [0, 0, -1.8], "solid": false
+    },
+    {
+      "id": "straznik", "name": "Strażnik bramy", "look": "zolnierz", "anchor": "malkata_straznik",
+      "dialogues": [
+        { "id": "straznik_po", "if": ["gate_open"] },
+        { "id": "straznik_start", "if": ["seal"] },
+        { "id": "straznik_przed" }
+      ]
+    },
+    {
+      "id": "krol", "name": "Nebmaatre Amenhotep", "look": "faraon", "anchor": "malkata_tron_krol", "pose": "sit", "seat_height": 0.5,
+      "radius": 12.5, "solid": false,
+      "dialogues": [
+        { "id": "krol_po", "if": ["audience_done"] },
+        { "id": "audiencja", "if": ["gate_open"] },
+        { "id": "krol_cisza" }
+      ]
+    },
+    {
+      "id": "krolowa", "name": "Królowa Teje", "look": "krolowa", "anchor": "malkata_tron_krolowa", "pose": "sit", "seat_height": 0.5, "solid": false
+    },
+    {
+      "id": "wezyr_palac", "name": "Wezyr Ramose", "look": "wezyr", "anchor": "malkata_wezyr",
+      "show_when": ["travel:prom_karnak"],
+      "dialogues": [ { "id": "wezyr_palac" } ]
+    },
+    {
+      "id": "mane_palac", "name": "Mane, poseł faraona", "look": "urzednik", "anchor": "malkata_mane",
+      "show_when": ["travel:prom_karnak"],
+      "dialogues": [
+        { "id": "mane_palac_po", "if": ["audience_done"] },
+        { "id": "mane_palac" }
+      ]
+    },
+    {
+      "id": "keliya_palac", "name": "Keliya, poseł króla Mitanni", "look": "mitanni", "anchor": "malkata_keliya",
+      "show_when": ["travel:prom_karnak"],
+      "dialogues": [
+        { "id": "keliya_palac_po", "if": ["audience_done"] },
+        { "id": "keliya_palac" }
+      ]
+    }
+  ],
+
+  "props": [
+    { "model": "boat_river", "anchor": "luksor_statek", "offset": [0, -0.55, 0], "yaw": 0 },
+    { "model": "shrine_portable", "anchor": "luksor_nabrzeze_dary", "yaw": 90, "hide_when": ["travel:prom_karnak"] },
+    { "model": "chest_gifts", "anchor": "luksor_nabrzeze_dary", "offset": [1.2, 0, -2.6], "yaw": 30, "hide_when": ["travel:prom_karnak"] },
+    { "model": "chest_gifts", "anchor": "luksor_nabrzeze_dary", "offset": [-0.4, 0, -3.2], "yaw": 100, "hide_when": ["travel:prom_karnak"] },
+    { "model": "shrine_portable", "anchor": "malkata_kapliczka", "yaw": 90, "show_when": ["travel:prom_karnak"] }
+  ],
+
+  "travel": [
+    {
+      "id": "prom_karnak", "anchor": "karnak_przewoznik", "to": "malkata_przystan",
+      "prompt": "Przepraw się łodzią do przystani pałacowej",
+      "if": ["seal"],
+      "locked_text": "Przewoźnik kręci głową: „Do przystani pałacowej? Bez pieczęci wezyra straż mnie tam nie wpuści”.",
+      "card": {
+        "kicker": "Przeprawa",
+        "title": "Na zachodni brzeg",
+        "text": [
+          "Łódź odbija od nabrzeża Ipet-isut. Wioślarze tną nurt na ukos; za plecami maleją złocone maszty wielkiej bramy, przed dziobem rosną żółte ściany gór.",
+          "Kanałem wpływacie do rozległego basenu portowego. Na jego krańcu, za białym murem, czeka pałac — „Dom Radości”. Statek z Mitanni już stoi przy nabrzeżu: Mane i Keliya dotarli przed tobą."
+        ]
+      }
+    },
+    {
+      "id": "prom_malkata", "anchor": "malkata_przewoznik", "to": "karnak_przystan",
+      "prompt": "Wróć łodzią na wschodni brzeg (Ipet-isut)"
+    }
+  ],
+
+  "dialogues": {
+    "mane_start": {
+      "start": "a",
+      "nodes": {
+        "a": { "text": "Hori! Nareszcie. Patrz — to statek z Mitanni. Keliya przywiózł tabliczkę od króla Tuszratty i… gościa, jakiego dawno tu nie widziano.", "next": "b" },
+        "b": { "speaker": "player", "text": "Gościa?", "next": "c" },
+        "c": { "text": "Boginię. Szauszkę z Niniwy, w zamkniętej kapliczce. Tuszratta przysyła ją naszemu panu — ostatni raz była w Egipcie za czasów jego ojca.", "next": "d" },
+        "d": { "text": "Ja poprowadzę orszak, ale tłumaczem przed królem będziesz ty. Najpierw trzy sprawy. Słuchasz?", "choices": [
+          { "text": "Słucham, panie.", "next": "e" },
+          { "text": "Dlaczego ja? Są starsi pisarze.", "next": "d2" }
+        ] },
+        "d2": { "text": "Bo starsi pisarze są przy królu, a ty znasz akadyjski i masz szybkie nogi. To zaszczyt, nie kara. A teraz słuchaj.", "next": "e" },
+        "e": { "text": "Po pierwsze: w Ipet-resyt odszukaj kapłana Neferhotepa. Kapłani Amona mają wiedzieć, że przez ich miasto przejdzie obca bogini — tak każe przyzwoitość.", "next": "f" },
+        "f": { "text": "Po drugie: zanieś wykaz darów do kancelarii przy Ipet-isut. Pisarz skarbca je zapisze, a wezyr Ramose przyłoży pieczęć. Bez pieczęci straż pałacowa nikogo nie wpuści.", "next": "g" },
+        "g": { "text": "Po trzecie: z pieczęcią przepraw się do Domu Radości. My z Keliyą popłyniemy statkiem prosto do przystani pałacowej. I jeszcze jedno — przywitaj się z posłem. Dowiedz się, co jest w liście.", "set": ["talked_mane"], "end": true }
+      }
+    },
+    "mane_czeka": {
+      "start": "a",
+      "nodes": {
+        "a": { "branch": [ { "if": ["seal"], "next": "c" }, { "if": ["blessing"], "next": "b" } ],
+               "text": "Keliya stoi tuż obok — przywitaj się. Potem Ipet-resyt i kapłan Neferhotep. Przez kolumnadę, na dziedziniec.", "end": true },
+        "b": { "text": "Kapłani powiadomieni? Dobrze. Teraz drogą procesyjną na północ, do kancelarii przy Ipet-isut. Wykaz darów i pieczęć wezyra.", "end": true },
+        "c": { "text": "Masz pieczęć! Przepraw się z nabrzeża przed Ipet-isut. Spotkamy się w pałacu.", "end": true }
+      }
+    },
+    "keliya_przed": {
+      "start": "a",
+      "nodes": {
+        "a": { "speaker": "narrator", "text": "Cudzoziemski dostojnik przygląda ci się uprzejmie, ale milczy. Wypada najpierw zgłosić się do posła Mane.", "end": true }
+      }
+    },
+    "keliya_start": {
+      "start": "a",
+      "nodes": {
+        "a": { "speaker": "narrator", "text": "Keliya, wysoki mężczyzna w długiej szacie z barwną lamówką, skłania głowę. Czeka, aż odezwiesz się pierwszy.", "choices": [
+          { "text": "„Witaj, Keliyo. Oby tobie, twojemu królowi i jego krajowi wiodło się jak najlepiej.”", "next": "b_ok", "score": { "dyplomacja": 1 } },
+          { "text": "„Gdzie tabliczka? Mamy mało czasu.”", "next": "b_zle" },
+          { "text": "„Czy to prawda, że w Mitanni nie znacie pisma?”", "next": "b_zle2" }
+        ] },
+        "b_ok": { "text": "Mówisz jak nasze listy! Tak właśnie zaczyna mój pan: „Mnie wiedzie się dobrze. Niech i tobie wiedzie się dobrze”. Miło słyszeć to na tym brzegu.", "next": "c" },
+        "b_zle": { "text": "Czas… U nas mówi się, że posła nie pogania się bardziej niż konia. Ale rozumiem: młodość. Najpierw powitanie, pisarzu — potem sprawy.", "next": "c" },
+        "b_zle2": { "text": "(uśmiecha się chłodno) Mój pan pisze do twojego pana po akadyjsku, a czasem i po hurycku — tak długie listy, że wasi pisarze mają co czytać. Zapamiętaj to.", "next": "c" },
+        "c": { "text": "Posłuchaj, co będziesz tłumaczyć. Mój pan pozdrawia Nimmureję, króla Egiptu — swojego brata i zięcia, którego kocha i który jego kocha.", "next": "d" },
+        "d": { "text": "Życzy pomyślności jego domowi, jego żonom, synom, dostojnikom, rydwanom, koniom, wojsku i całemu krajowi. W tej kolejności. Niczego nie pomiń.", "next": "e" },
+        "e": { "text": "A potem słowa samej bogini: „Pragnę udać się do Egiptu, kraju, który kocham, a potem powrócić”. Mój pan prosi, by twój pan uczcił ją dziesięć razy bardziej niż poprzednio.", "next": "f" },
+        "f": { "speaker": "player", "text": "Zapamiętam: brat i zięć… pomyślność domowi… a bogini chce przybyć — i wrócić.", "next": "g" },
+        "g": { "text": "I wrócić. To ważne, pisarzu. Bogini jest gościem, nie darem.", "set": ["talked_keliya"], "end": true }
+      }
+    },
+    "keliya_po": {
+      "start": "a",
+      "nodes": {
+        "a": { "text": "Pamiętaj: brat i zięć, pomyślność domowi, a bogini przybywa — i wraca. Do zobaczenia w pałacu.", "end": true }
+      }
+    },
+    "budowniczy": {
+      "start": "a",
+      "nodes": {
+        "a": { "text": "Uwaga na głowę, pisarzu! Kładziemy architrawy. Czternaście kolumn, każda zwieńczona kwiatem papirusu — pan Obu Krajów chce, by barka Amona wpływała tu jak na zarośnięte papirusem wody początku świata.", "choices": [
+          { "text": "Jak wciągacie takie bloki?", "next": "b" },
+          { "text": "Kiedy skończycie?", "next": "c" },
+          { "text": "Nie przeszkadzam.", "next": "z" }
+        ] },
+        "b": { "speaker": "narrator", "text": "Nacht pokazuje rampę z cegły mułowej i drewniane sanie. To, co widzisz na placu budowy w grze, jest rekonstrukcją poglądową — szczegółów tej budowy nie znamy.", "next": "a2" },
+        "c": { "text": "Mury jeszcze gołe. Rzeźbiarze wejdą tu po nas… jeśli bogowie dadzą królowi dość lat. (Nie dali: reliefy wykonano dopiero za Tutanchamona.)", "next": "a2" },
+        "a2": { "text": "Coś jeszcze?", "choices": [
+          { "text": "Jak wciągacie takie bloki?", "next": "b" },
+          { "text": "Kiedy skończycie?", "next": "c" },
+          { "text": "Dziękuję, idę dalej.", "next": "z" }
+        ] },
+        "z": { "text": "Idź środkiem, między rzędami kolumn. Dziedziniec jest zaraz za nimi.", "end": true }
+      }
+    },
+    "kaplan_przed": {
+      "start": "a",
+      "nodes": {
+        "a": { "text": "Pokój temu, kto wchodzi z czystymi rękami. Jeśli masz sprawę urzędową, niech cię najpierw przyśle twój przełożony.", "end": true }
+      }
+    },
+    "kaplan_start": {
+      "start": "a",
+      "nodes": {
+        "a": { "text": "Pisarz z kancelarii? Słyszałem już plotki z przystani. Mów.", "next": "b" },
+        "b": { "speaker": "player", "text": "Poseł Mane zawiadamia: z Mitanni przybyła bogini Szauszka z Niniwy. Jej orszak przejdzie dziś przez miasto do pałacu.", "next": "c" },
+        "c": { "text": "Obca bogini w mieście Amona… Bywała tu już za poprzedniego króla Mitanni i nic złego się nie stało. Ale zanim dam ci kadzidło dla orszaku — sprawdzę, czy wiesz, gdzie stoisz.", "next": "q" },
+        "q": { "text": "Powiedz mi, pisarzu: po co co roku barka Amona przybywa z Ipet-isut właśnie tutaj?", "choices": [
+          { "text": "By odnowić siły boga i potwierdzić królewskie ka władcy.", "next": "ok", "score": { "dyplomacja": 1 } },
+          { "text": "By pochować tu zmarłego króla.", "next": "zle" },
+          { "text": "By pobłogosławić żniwa.", "next": "zle" }
+        ] },
+        "ok": { "text": "Tak. To święto Opet. Tu król staje się na nowo królem. Dobrze cię uczono.", "next": "d" },
+        "zle": { "text": "Nie. Zmarłych chowa się na zachodzie, a żniwom patronują inni. Tu, w święto Opet, odnawia się siła boga i królewskie ka. Rozejrzyj się po dziedzińcu, zanim pójdziesz dalej.", "next": "d" },
+        "d": { "text": "Weź to kadzidło. Niech orszak spali je przed kapliczką bogini — gościa wita się wonnością. I idź drogą procesyjną: tak chodzą bogowie, wypada i jej.", "set": ["blessing"], "end": true }
+      }
+    },
+    "kaplan_po": {
+      "start": "a",
+      "nodes": {
+        "a": { "text": "Kadzidło masz. Droga procesyjna zaczyna się przed kolumnadą i prowadzi prosto na północ, do Ipet-isut.", "end": true }
+      }
+    },
+    "kaplan_barki": {
+      "start": "a",
+      "nodes": {
+        "a": { "text": "Ciszej, proszę. Barka odpoczywa. Nosimy ją na ramionach — a pan Amon nie jest lekki.", "choices": [
+          { "text": "Ilu was ją niesie?", "next": "b" },
+          { "text": "Niech odpoczywa w pokoju.", "next": "z" }
+        ] },
+        "b": { "speaker": "narrator", "text": "Kapłan pokazuje długie drążki po obu stronach barki. (Liczba tragarzy zmieniała się w różnych epokach; scenka jest poglądowa.)", "next": "z" },
+        "z": { "text": "Idź z bogiem. Dosłownie — to jego droga.", "end": true }
+      }
+    },
+    "kupiec": {
+      "start": "a",
+      "nodes": {
+        "a": { "text": "Figi, daktyle, dzbany na piwo! Pisarzu, sandały ci się kończą. Dam nowe za… co tam masz?", "choices": [
+          { "text": "A ile kosztują?", "next": "b" },
+          { "text": "Nie mam czym zapłacić. Gdzie tu się wybija monety?", "next": "c" },
+          { "text": "Innym razem.", "next": "z" }
+        ] },
+        "b": { "text": "Powiedzmy: dwa debeny miedzi. Nie musisz mieć miedzi! Daj mi coś, co jest tyle warte — miarkę zboża, kawałek płótna. Waga tylko mówi nam, ile co jest warte.", "next": "z" },
+        "c": { "text": "Mo-ne-ty? Nie znam takiego towaru. Tu się wymienia rzecz za rzecz, a wartość liczy w debenach.", "next": "z" },
+        "z": { "text": "Wracaj, jak będziesz miał coś na wymianę!", "end": true }
+      }
+    },
+    "skarbnik_przed": {
+      "start": "a",
+      "nodes": {
+        "a": { "text": "Liczę. Nie przeszkadzaj, chyba że przynosisz coś do zapisania.", "end": true }
+      }
+    },
+    "skarbnik_start": {
+      "start": "a",
+      "nodes": {
+        "a": { "text": "Wykaz darów z Mitanni? Daj… Hm. To nie papirus. Glina. I te znaczki jak ślady ptasich łapek.", "next": "q" },
+        "q": { "text": "Zanim to przepiszę po ludzku — co to właściwie za pismo i język, pisarzu-tłumaczu?", "choices": [
+          { "text": "Pismo klinowe, język akadyjski — tak piszą do siebie królowie.", "next": "ok", "score": { "dyplomacja": 1 } },
+          { "text": "Hieroglify, tylko niedbałe.", "next": "zle" },
+          { "text": "To mowa Hurytów zapisana po egipsku.", "next": "zle" }
+        ] },
+        "ok": { "text": "Akadyjski. No tak — nikt z nich nie mówi nim w domu, a wszyscy w nim piszą. Dyktuj.", "next": "b" },
+        "zle": { "text": "Na Thota, kogo oni teraz biorą do kancelarii… To pismo klinowe, a język — akadyjski, wspólny dla wszystkich dworów. Dyktuj już.", "next": "b" },
+        "b": { "speaker": "narrator", "text": "Dyktujesz, Dżehutimes zapisuje tuszem na papirusie — szybką, kursywną hieratyką: konie, rydwan, klejnoty z lapis-lazuli. (Lista darów jest fikcją scenariusza — list EA 23 jej nie zawiera.)", "next": "c" },
+        "c": { "text": "Zapisane i zważone. Teraz do wezyra — stoi w portyku, tam, z laską. Bez jego pieczęci mój zapis jest wart tyle, co skorupa.", "set": ["gifts_recorded"], "end": true }
+      }
+    },
+    "skarbnik_po": {
+      "start": "a",
+      "nodes": {
+        "a": { "text": "Wykaz zapisany. Wezyr Ramose — w portyku.", "end": true }
+      }
+    },
+    "wezyr_przed": {
+      "start": "a",
+      "nodes": {
+        "a": { "text": "Poselstwo? Słyszałem. Ale najpierw wykaz darów u pisarza skarbca. Porządek jest ozdobą urzędu.", "end": true }
+      }
+    },
+    "wezyr_start": {
+      "start": "a",
+      "nodes": {
+        "a": { "text": "A więc to ty będziesz ustami króla Mitanni przed naszym panem. Wykaz widzę. Pieczęć dostaniesz — jeśli nie przyniesiesz mi wstydu.", "next": "q" },
+        "q": { "text": "Jak Tuszratta zwraca się w listach do Jego Wysokości?", "choices": [
+          { "text": "„Nimmurejo” — imieniem tronowym Neb-Maat-Re w wymowie północy — i nazywa go bratem.", "next": "ok", "score": { "dyplomacja": 1 } },
+          { "text": "„Mój sługo”.", "next": "zle" },
+          { "text": "Nie używa imienia — pisze tylko „do pałacu”.", "next": "zle" }
+        ] },
+        "ok": { "text": "Tak. Królowie wielkich krajów są sobie „braćmi”. Nie tłumacz tego na nic mniejszego.", "next": "b" },
+        "zle": { "text": "Nie! Wielcy królowie nazywają się braćmi, a nasz pan to dla nich Nimmureja — Neb-Maat-Re, jak umieją to wymówić. Zapamiętaj, zanim otworzysz usta w sali tronowej.", "next": "b" },
+        "b": { "text": "Jeszcze jedno. Gdy król wysłucha listu, zapiszesz na tabliczce, kiedy przybyła — tak robi kancelaria. Dziś mamy rok 36, czwarty miesiąc peret, dzień pierwszy. Powtórz to sobie w drodze.", "next": "c" },
+        "c": { "text": "Oto pieczęć. Łódź czeka przy nabrzeżu przed wielką bramą — wyjdź dziedzińcem obelisków na zachód. Ja popłynę przodem.", "set": ["seal"], "end": true }
+      }
+    },
+    "wezyr_po": {
+      "start": "a",
+      "nodes": {
+        "a": { "text": "Rok 36, czwarty miesiąc peret, dzień pierwszy. I do łodzi, pisarzu.", "end": true }
+      }
+    },
+    "wezyr_palac": {
+      "start": "a",
+      "nodes": {
+        "a": { "branch": [ { "if": ["audience_done"], "next": "b" } ], "text": "Stań przed podwyższeniem. Nie odzywaj się, póki Jego Wysokość nie da znaku.", "end": true },
+        "b": { "text": "Nie przyniosłeś mi wstydu. Tabliczka trafi do archiwum.", "end": true }
+      }
+    },
+    "straznik_przed": {
+      "start": "a",
+      "nodes": {
+        "a": { "text": "Dom Radości. Bez pieczęci wezyra nie zapowiadam nikogo.", "end": true }
+      }
+    },
+    "straznik_start": {
+      "start": "a",
+      "nodes": {
+        "a": { "text": "Stój. Kto idzie do Domu Radości?", "next": "b" },
+        "b": { "speaker": "player", "text": "Hori, pisarz kancelarii, z pieczęcią wezyra Ramose. Zapowiedz poselstwo króla Mitanni.", "next": "c" },
+        "c": { "text": "Pieczęć prawdziwa. Poseł Mane i cudzoziemiec już weszli. Prosto przez dziedziniec, między sadzawkami — sala audiencyjna jest na wprost.", "set": ["gate_open"], "end": true }
+      }
+    },
+    "straznik_po": {
+      "start": "a",
+      "nodes": {
+        "a": { "text": "Prosto przez dziedziniec. Nie każ królowi czekać.", "end": true }
+      }
+    },
+    "mane_palac": {
+      "start": "a",
+      "nodes": {
+        "a": { "text": "Jesteś. Podejdź przed podwyższenie i czekaj na znak. Pokłon, potem list — w takiej kolejności, jak mówił Keliya.", "end": true }
+      }
+    },
+    "mane_palac_po": {
+      "start": "a",
+      "nodes": {
+        "a": { "text": "Dobrze się spisałeś, Hori. Czeka nas jeszcze odpowiedź króla — a potem długa droga na północ.", "end": true }
+      }
+    },
+    "keliya_palac": {
+      "start": "a",
+      "nodes": {
+        "a": { "text": "Brat i zięć. Pomyślność domowi. Bogini przybywa — i wraca. Jestem spokojny, pisarzu.", "end": true }
+      }
+    },
+    "keliya_palac_po": {
+      "start": "a",
+      "nodes": {
+        "a": { "text": "Mój pan usłyszy, że jego słowa dotarły całe. Niech Szauszka strzeże obu naszych krajów.", "end": true }
+      }
+    },
+    "krol_cisza": {
+      "start": "a",
+      "nodes": {
+        "a": { "speaker": "narrator", "text": "Nie wypada stawać przed królem bez zapowiedzi. Najpierw strażnik bramy musi zobaczyć pieczęć wezyra.", "end": true }
+      }
+    },
+    "krol_po": {
+      "start": "a",
+      "nodes": {
+        "a": { "speaker": "narrator", "text": "Audiencja skończona. Król rozmawia półgłosem z królową Teje; dwór czeka na odpowiedź dla króla Mitanni.", "end": true }
+      }
+    },
+    "audiencja": {
+      "start": "a",
+      "nodes": {
+        "a": { "speaker": "narrator", "text": "Sala cichnie. Na podwyższeniu, pod baldachimem, siedzi Nebmaatre Amenhotep; obok królowa Teje. Wachlarze poruszają się powoli. Wszyscy patrzą na ciebie.", "choices": [
+          { "text": "Skłonić się głęboko i milczeć, aż król da znak.", "next": "b_ok", "score": { "dyplomacja": 1 }, "set": ["bowed"] },
+          { "text": "Od razu głośno odczytać list.", "next": "b_zle" },
+          { "text": "Podejść do tronu i podać królowi tabliczkę do ręki.", "next": "b_zle2" }
+        ] },
+        "b_ok": { "speaker": "Wezyr Ramose", "text": "Panie Obu Krajów — poseł króla Mitanni z listem i z gościem. Pisarz Hori przełoży jego słowa.", "next": "c" },
+        "b_zle": { "speaker": "Wezyr Ramose", "text": "(syczy) Pokłon, pisarzu! (głośno) Panie Obu Krajów — wybacz młodości. Poseł króla Mitanni z listem i z gościem.", "next": "c" },
+        "b_zle2": { "speaker": "narrator", "text": "Strażnik zastępuje ci drogę włócznią. Mane blednie. Cofasz się i kłaniasz — za późno, by nikt nie zauważył.", "next": "c" },
+        "c": { "text": "Niech mówi.", "next": "t1" },
+        "t1": { "speaker": "narrator", "text": "Bierzesz tabliczkę. Pierwsze wiersze: pozdrowienie. Jak je oddasz?", "choices": [
+          { "text": "„Powiedz Nimmurei, królowi Egiptu, mojemu bratu, mojemu zięciowi, którego kocham i który mnie kocha: tak mówi Tuszratta, król Mitanni, twój teść.”", "next": "t1_ok", "score": { "dyplomacja": 1 } },
+          { "text": "„Tuszratta, król Mitanni, sługa twój, pada do stóp swego pana siedem i siedem razy.”", "next": "t1_zle" },
+          { "text": "„Tuszratta, wielki król, rozkazuje królowi Egiptu, co następuje.”", "next": "t1_zle2" }
+        ] },
+        "t1_ok": { "speaker": "Keliya", "text": "(półgłosem, z ulgą) Słowo w słowo.", "next": "t2" },
+        "t1_zle": { "speaker": "Mane", "text": "(szeptem) Tak piszą wasale z małych miast, nie wielki król! Brat i zięć, Hori… (głośno) Pisarz chciał powiedzieć: „brat i zięć, którego kocham”.", "next": "t2" },
+        "t1_zle2": { "speaker": "Mane", "text": "(szeptem) Bracia nie rozkazują sobie! (głośno) Pisarz chciał powiedzieć: „mojemu bratu i zięciowi, którego kocham”.", "next": "t2" },
+        "t2": { "speaker": "narrator", "text": "Dalej: życzenia pomyślności. Co po kolei wymienia list?", "choices": [
+          { "text": "Dom króla, jego żony, synów, dostojników, rydwany, konie, wojsko i kraj.", "next": "t2_ok", "score": { "dyplomacja": 1 } },
+          { "text": "Tylko króla — reszta dworu nie zasługuje na wzmiankę.", "next": "t2_zle" },
+          { "text": "Świątynie, kapłanów i bogów Egiptu.", "next": "t2_zle" }
+        ] },
+        "t2_ok": { "speaker": "Królowa Teje", "text": "Nikogo nie pominął. Król Mitanni pamięta o całym domu.", "next": "t3" },
+        "t2_zle": { "speaker": "Keliya", "text": "(spokojnie, po akadyjsku, tak byś usłyszał) Dom, żony, synowie, dostojnicy, rydwany, konie, wojsko, kraj. — Poprawiasz się na głos.", "next": "t3" },
+        "t3": { "speaker": "narrator", "text": "I najważniejsze: słowa bogini. Jak je przełożysz?", "choices": [
+          { "text": "„Tak mówi Szauszka z Niniwy, pani wszystkich krajów: pragnę udać się do Egiptu, kraju, który kocham, a potem powrócić.”", "next": "t3_ok", "score": { "dyplomacja": 1 } },
+          { "text": "„Szauszka z Niniwy oddaje się królowi Egiptu na własność po wsze czasy.”", "next": "t3_zle" },
+          { "text": "„Szauszka z Niniwy żąda złota za swoją podróż.”", "next": "t3_zle" }
+        ] },
+        "t3_ok": { "text": "Pani wszystkich krajów kocha Egipt… Była tu już gościem. Będzie uczczona — bardziej niż poprzednio.", "next": "d" },
+        "t3_zle": { "speaker": "Keliya", "text": "(stanowczo) Wybacz, królu: bogini pragnie przybyć do kraju, który kocha — a potem powrócić. Jest gościem.", "next": "t3_zle_b" },
+        "t3_zle_b": { "text": "Tak też to rozumiem. Gościa się czci, nie zatrzymuje.", "next": "d" },
+        "d": { "text": "Powiedz mojemu bratu: jego słowa doszły. Niech wie, że w Domu Radości jego bogini ma dom — i drogę powrotną.", "next": "e" },
+        "e": { "speaker": "Wezyr Ramose", "text": "Pisarzu — adnotacja. Zapisz na tabliczce, kiedy list przybył.", "next": "q" },
+        "q": { "speaker": "narrator", "text": "Moczysz pędzelek w tuszu. Co zapisujesz hieratyką na brzegu glinianej tabliczki?", "choices": [
+          { "text": "Rok 36, czwarty miesiąc peret, dzień 1.", "next": "q_ok", "score": { "dyplomacja": 1 }, "set": ["docket_ok"] },
+          { "text": "Rok 10, drugi miesiąc achet, dzień 15.", "next": "q_zle" },
+          { "text": "Rok 36, pierwszy miesiąc szemu, dzień 30.", "next": "q_zle" }
+        ] },
+        "q_ok": { "speaker": "narrator", "text": "Kilka szybkich znaków. Taka właśnie data — rok 36, czwarty miesiąc zimy, dzień 1 — widnieje na prawdziwej tabliczce EA 23.", "next": "z" },
+        "q_zle": { "speaker": "Wezyr Ramose", "text": "(zagląda ci przez ramię) Rok 36, czwarty miesiąc peret, dzień pierwszy! Mówiłem. Popraw, zanim wyschnie.", "next": "z" },
+        "z": { "speaker": "narrator", "text": "Kapłani unoszą kapliczkę bogini. Dym kadzidła płynie pod malowany strop. Poselstwo zostało przyjęte.", "set": ["audience_done"], "end": true }
+      }
+    }
+  },
+
+  "ending": {
+    "cards": [
+      {
+        "if": ["dyplomacja>=7"], "kicker": "Epilog", "title": "Słowa doszły całe",
+        "text": [
+          "Tłumaczyłeś pewnie i z wyczuciem. Keliya opuści Egipt z odpowiedzią faraona i z dobrym słowem o młodym pisarzu, który nie pomylił „brata” ze „sługą”.",
+          "Bogini z Niniwy zostanie na pewien czas w Domu Radości. Tabliczka z twoją adnotacją trafi do archiwum — i po przeszło trzech tysiącach lat zostanie odnaleziona w Tell el-Amarna."
+        ]
+      },
+      {
+        "if": ["dyplomacja>=4", "dyplomacja<7"], "kicker": "Epilog", "title": "Poselstwo przyjęte",
+        "text": [
+          "Nie obyło się bez potknięć, ale Mane i Keliya w porę prostowali twoje słowa. Król przyjął list i gościa.",
+          "Tabliczka z adnotacją trafi do archiwum — i po przeszło trzech tysiącach lat zostanie odnaleziona w Tell el-Amarna."
+        ]
+      },
+      {
+        "if": ["dyplomacja<4"], "kicker": "Epilog", "title": "Trudny dzień tłumacza",
+        "text": [
+          "To nie był twój najlepszy dzień: dwór długo będzie wspominał pisarza, którego poprawiał cudzoziemski poseł. Na szczęście Keliya znał list na pamięć, a król wysłuchał go łaskawie.",
+          "Wróć do Teb i zwiedź je uważniej — stacje wiedzy podpowiadają odpowiedzi na pytania kapłana, skarbnika i wezyra."
+        ]
+      },
+      {
+        "kicker": "Co było dalej", "title": "Losy bohaterów",
+        "text": [
+          "[b]Amenhotep III[/b] zmarł w 38. lub 39. roku panowania. Jego syn, Amenhotep IV — Echnaton — przeniósł stolicę do nowego miasta w Amarnie. To tam odnaleziono w 1887 r. archiwum listów.",
+          "[b]Tuszratta[/b] pisał jeszcze do Echnatona i do królowej-wdowy [b]Teje[/b]. Kilkanaście lat później jego państwo ugięło się pod naporem Hetytów, a on sam zginął z rąk spiskowców.",
+          "[b]Mane i Keliya[/b] to postacie autentyczne: jako posłowie obu dworów występują w innych listach Tuszratty (EA 19, EA 24, EA 26). Ich udział w poselstwie z EA 23 dopisaliśmy."
+        ]
+      }
+    ]
+  },
+
+  "facts_vs_fiction": [
+    { "label": "Fakt", "text": "List EA 23 od Tuszratty, króla Mitanni, do Amenhotepa III („Nimmurei”) zachował się; zapowiada przybycie posągu bogini Szauszki z Niniwy do Egiptu i prosi o jej uczczenie oraz powrót." },
+    { "label": "Fakt", "text": "Przybycie listu egipska adnotacja datuje na rok 36, czwarty miesiąc zimy (peret), dzień 1 (tak podaje literatura cytowana w artykule o Amenhotepie III: C. Aldred 1991)." },
+    { "label": "Fakt", "text": "Cytowane w grze zdania listu (pozdrowienie, słowa bogini, prośba o uczczenie „dziesięć razy bardziej”) oddają angielski przekład W. L. Morana; polskie brzmienie jest przekładem własnym z angielskiego, nie z oryginału." },
+    { "label": "Sporne", "text": "Cel podróży posągu: tradycyjnie — uzdrowienie chorego króla; według W. L. Morana list tego nie potwierdza, a posąg mógł błogosławić małżeństwu z Taduchepą." },
+    { "label": "Założenie", "text": "Przyjmujemy, że król przebywał wtedy w pałacu w Tebach Zachodnich (Malkata), gdzie rezydował w ostatnich latach panowania. Nie zweryfikowaliśmy brzmienia adnotacji co do miejsca pobytu króla." },
+    { "label": "Fikcja", "text": "Pisarz Hori, kapłan Neferhotep, nadzorca Nacht, pisarz skarbca Dżehutimes i wszystkie rozmowy. Trasa orszaku przez świątynie, „kancelaria przy Karnaku”, pieczęć wezyra, wykaz darów i cały ceremoniał audiencji." },
+    { "label": "Fikcja", "text": "Udział Mane i Keliyi w tym konkretnym poselstwie (są poświadczeni w listach EA 19, 24 i 26, nie w EA 23) oraz obecność wezyra Ramose — był wezyrem w ostatnim dziesięcioleciu panowania, ale nie jest pewne, czy urzędował na południu." },
+    { "label": "Rekonstrukcja", "text": "Miasto jest skompresowane (Luksor–Karnak to w rzeczywistości ok. 2,7 km), a plany budowli uproszczone. Wygląd placu budowy, targu, stacji barki, posągu-kapliczki, strojów, kolorystyki i wnętrza pałacu to wizualizacja poglądowa. Hieroglify na ścianach są dekoracyjne — nie są prawdziwymi inskrypcjami." },
+    { "label": "Czego nie ma", "text": "W Luksorze nie ma pylonu, dziedzińca ani obelisków Ramzesa II, a w Karnaku — Wielkiej Sali Hypostylowej, I i II pylonu: powstały po czasach Amenhotepa III." }
+  ],
+
+  "glossary": [
+    { "term": "Waset", "text": "egipska nazwa Teb („Miasto Berła”); dziś Luksor." },
+    { "term": "Ipet-resyt", "text": "„Południowe Sanktuarium” — Świątynia Luksorska." },
+    { "term": "Ipet-isut", "text": "„Najbardziej Wybrane z Miejsc” — zespół świątynny w Karnaku." },
+    { "term": "Per-Hai", "text": "„Dom Radości” — pałac Amenhotepa III na zachodnim brzegu (stanowisko Malkata)." },
+    { "term": "Neb-Maat-Re", "text": "imię tronowe Amenhotepa III; w listach klinowych: Nimmureja, Nibmuareja." },
+    { "term": "achet, peret, szemu", "text": "trzy pory roku egipskiego kalendarza: wylew, „wschodzenie” (zima), żniwa." },
+    { "term": "ka", "text": "siła życiowa; „królewskie ka” — boski pierwiastek władzy faraona." },
+    { "term": "Opet", "text": "doroczne święto tebańskie: procesja barek Amona, Mut i Chonsu z Karnaku do Luksoru." },
+    { "term": "barka", "text": "przenośna łódź-relikwiarz z posągiem bóstwa, niesiona przez kapłanów na drążkach." },
+    { "term": "pylon", "text": "monumentalna brama świątyni: dwie wieże o pochylonych ścianach i przejście między nimi." },
+    { "term": "obelisk", "text": "wysoki, czworoboczny słup z jednego bloku kamienia, zakończony piramidionem." },
+    { "term": "triada tebańska", "text": "Amon, jego małżonka Mut i ich syn Chonsu." },
+    { "term": "Mitanni", "text": "huryckie królestwo w północnej Syrii i południowo-wschodniej Anatolii; sojusznik Egiptu w XIV w. p.n.e." },
+    { "term": "Szauszka", "text": "hurycka bogini czczona m.in. w Niniwie, utożsamiana z mezopotamską Isztar." },
+    { "term": "akadyjski", "text": "język semicki z Mezopotamii; w epoce brązu język korespondencji dyplomatycznej." },
+    { "term": "pismo klinowe", "text": "pismo odciskane rylcem w glinie; znaki mają kształt klinów." },
+    { "term": "hieratyka", "text": "kursywna odmiana pisma egipskiego, pisana tuszem i pędzelkiem." },
+    { "term": "listy amarneńskie (EA)", "text": "archiwum korespondencji dyplomatycznej znalezione w Tell el-Amarna w 1887 r." },
+    { "term": "deben, kite", "text": "jednostki wagi (deben ok. 90–95 g = 10 kite) służące do wyrażania wartości towarów." },
+    { "term": "wezyr", "text": "najwyższy urzędnik państwa, zastępca króla w sprawach administracji." },
+    { "term": "święto sed", "text": "jubileusz królewski odnawiający siły władcy; Amenhotep III obchodził go trzykrotnie." }
+  ],
+
+  "sources": [
+    "Treści stacji wiedzy sprawdzono w grudniu 2026 r. z artykułami anglojęzycznej Wikipedii (m.in.: Amarna letter EA 23, Amarna letters, Tushratta, Mitanni, Gilukhipa, Tadukhipa, Amenhotep III, Tiye, Ramose (TT55), Malkata, Luxor Temple, Karnak, Precinct of Amun-Re, Great Hypostyle Hall, Avenue of Sphinxes, Opet Festival, Colossi of Memnon, Mortuary Temple of Amenhotep III, Sekhmet, Ancient Egyptian calendar, Hieratic, Deben (unit), Thebes, Egypt).",
+    "Wikipedia jest źródłem wtórnym i miejscami niespójnym (np. różne daty panowania Amenhotepa III: ok. 1391–1353, 1388–1351 lub 1386–1349 p.n.e.; różne liczby posągów Sechmet; różna liczba listów Tuszratty). Tam, gdzie artykuły się różnią, podajemy przedział albo zaznaczamy niepewność.",
+    "Cytaty z listu EA 23: przekład własny z angielskiego tłumaczenia: W. L. Moran, The Amarna Letters, 1992, s. 61–62 (za Wikipedią).",
+    "Data adnotacji na EA 23: za artykułem „Amenhotep III” (odesłanie do: C. Aldred, Akhenaten: King of Egypt, 1991, s. 13).",
+    "Przed użyciem gry w nauczaniu zalecamy sprawdzenie treści w literaturze egiptologicznej — scenariusz nie był recenzowany przez specjalistę.",
+    "Modele 3D, tekstury i „hieroglify” są proceduralne i dekoracyjne; nie odtwarzają konkretnych zabytków."
+  ]
+}

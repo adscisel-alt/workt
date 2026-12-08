@@ -1,0 +1,13 @@
+# Godot
+.godot/
+*.translation
+export/
+build/
+# Blender — podglądy kontrolne modeli
+tools/blender/_previews/
+__pycache__/
+# Tripo — pobrane surowe pliki (przed dopasowaniem w Blenderze)
+tools/tripo/_raw/
+tools/tripo/_tasks.json
+# zrzuty testowe
+tools/test/_shots/
