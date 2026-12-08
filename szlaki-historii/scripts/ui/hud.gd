@@ -596,6 +596,7 @@ func _process(_delta: float) -> void:
 	if not in_game or main == null or main.player == null:
 		return
 	_prompt.visible = Game.ui_lock == 0 and main.player.focus != null
+	_zone_box.visible = Game.ui_lock == 0
 	if _prompt.visible:
 		_prompt_label.text = main.player.focus.get_prompt()
 	# kompas

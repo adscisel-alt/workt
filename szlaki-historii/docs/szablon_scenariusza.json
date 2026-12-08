@@ -1,0 +1,82 @@
+{
+  "id": "moj_scenariusz",
+  "order": 50,
+  "title": "Tytuł scenariusza",
+  "subtitle": "Jedno zdanie o tym, co gracz robi",
+  "era": "Miejsce · czas",
+  "summary": "Krótki opis widoczny w menu.",
+  "world": "res://worlds/thebes/thebes.tscn",
+  "player": { "name": "Imię postaci gracza", "look": "pisarz", "spawn": "luksor_plac" },
+
+  "scores": [
+    { "id": "wiedza", "name": "Wiedza", "max": 3 },
+    { "id": "dyplomacja", "name": "Dyplomacja", "max": 1 }
+  ],
+  "ranks": [
+    { "min": 0, "title": "Początkujący", "text": "Tekst podsumowania dla niskiego wyniku." },
+    { "min": 3, "title": "Znawca", "text": "Tekst podsumowania dla wysokiego wyniku." }
+  ],
+
+  "intro": [
+    { "kicker": "Nadtytuł", "title": "Tytuł karty", "text": ["Akapit pierwszy. [b]Pogrubienie[/b], [i]kursywa[/i].", "Akapit drugi."], "button": "Zaczynamy" }
+  ],
+
+  "objectives": [
+    { "id": "rozmowa", "title": "Porozmawiaj z nadzorcą", "text": "Stoi przy budowanej kolumnadzie.",
+      "target": "npc:nadzorca", "done_when": ["rozmowa_odbyta"] },
+    { "id": "dziedziniec", "title": "Wejdź na dziedziniec słoneczny", "text": "Przejdź między kolumnami.",
+      "target": "anchor:luksor_dziedziniec", "reach_radius": 8, "done_when": ["reach:luksor_dziedziniec"] },
+    { "id": "stacja", "title": "Przeczytaj stację wiedzy na dziedzińcu",
+      "target": "station:dziedziniec", "done_when": ["station:dziedziniec"] },
+    { "id": "dodatkowy", "optional": true, "title": "Dodatkowo: poznaj kolumnadę",
+      "show_when": ["rozmowa_odbyta"], "done_when": ["station:kolumnada"] }
+  ],
+
+  "stations": [
+    { "id": "kolumnada", "anchor": "luksor_kolumnada", "category": "Architektura",
+      "title": "Tytuł stacji", "text": ["Treść — tylko to, co sprawdzono w źródłach."],
+      "fact": "Ciekawostka (opcjonalnie).", "note": "Zastrzeżenie: co jest rekonstrukcją (opcjonalnie).",
+      "quiz": { "question": "Pytanie kontrolne?", "answers": ["Odpowiedź A", "Odpowiedź B", "Odpowiedź C"], "correct": 1, "explain": "Wyjaśnienie poprawnej odpowiedzi." } },
+    { "id": "dziedziniec", "anchor": "luksor_dziedziniec", "offset": [3, 0, 0], "category": "Religia",
+      "title": "Druga stacja", "text": ["Treść."] }
+  ],
+
+  "npcs": [
+    { "id": "nadzorca", "name": "Nadzorca robót", "look": "urzednik", "anchor": "luksor_budowniczy",
+      "dialogues": [ { "id": "nadzorca_potem", "if": ["rozmowa_odbyta"] }, { "id": "nadzorca_start" } ] }
+  ],
+
+  "dialogues": {
+    "nadzorca_start": {
+      "start": "a",
+      "nodes": {
+        "a": { "text": "Pierwsza kwestia postaci.", "next": "b" },
+        "b": { "speaker": "player", "text": "Kwestia gracza.", "next": "c" },
+        "c": { "text": "Pytanie do gracza?", "choices": [
+          { "text": "Dobra odpowiedź", "next": "ok", "score": { "dyplomacja": 1 } },
+          { "text": "Słaba odpowiedź", "next": "zle" }
+        ] },
+        "ok": { "text": "Reakcja na dobrą odpowiedź.", "set": ["rozmowa_odbyta"], "end": true },
+        "zle": { "text": "Reakcja na słabą odpowiedź (z poprawną informacją).", "set": ["rozmowa_odbyta"], "end": true }
+      }
+    },
+    "nadzorca_potem": {
+      "start": "a",
+      "nodes": { "a": { "text": "Kwestia po zaliczeniu rozmowy.", "end": true } }
+    }
+  },
+
+  "ending": {
+    "cards": [
+      { "if": ["dyplomacja>=1"], "kicker": "Epilog", "title": "Dobre zakończenie", "text": ["Tekst."] },
+      { "if": ["dyplomacja<1"], "kicker": "Epilog", "title": "Słabsze zakończenie", "text": ["Tekst."] }
+    ]
+  },
+
+  "facts_vs_fiction": [
+    { "label": "Fakt", "text": "Co wynika ze źródeł." },
+    { "label": "Fikcja", "text": "Co dopisano na potrzeby gry." }
+  ],
+  "glossary": [ { "term": "Pojęcie", "text": "Objaśnienie." } ],
+  "sources": [ "Autor, tytuł, rok, strona — albo adres i data dostępu." ]
+}
