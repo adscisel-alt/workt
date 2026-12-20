@@ -12,8 +12,8 @@
 - Skrypty uruchamiano modułem `bpy` 5.3 w Pythonie, nie samodzielnym programem Blender.
 - Podmiana postaci (`assets/tripo/postacie/<wygląd>.glb`) jest zaimplementowana, ale nietestowana.
 - Wariant z API (`tools/tripo/tripo_generate.py`) został 20.12.2026 r. przepisany na **API v3**
-  na podstawie dokumentacji `developers.tripo3d.ai`; **nie był uruchamiany z prawdziwym kluczem**
-  (opis na końcu).
+  na podstawie dokumentacji `developers.tripo3d.ai`. Z prawdziwym kluczem zadziałał odczyt salda;
+  generowanie zostało odrzucone, bo **konto API ma saldo 0** (opis na końcu).
 - Posągi, sfinksy, drzewa i postacie zostały dopracowane w Blenderze, więc modele z Tripo są
   ulepszeniem, a nie warunkiem — najwięcej dadzą przy postaciach (szkielet, animacje) i rzeźbie.
 
@@ -129,7 +129,7 @@ zapisać w repozytorium.
 - Zasady licencjonowania wygenerowanych modeli w Twoim planie Tripo nie były weryfikowane —
   sprawdź je przed publikacją gry.
 
-## Wariant z API v3 (nieuruchamiany z prawdziwym kluczem)
+## Wariant z API v3 (klucz działa, brak środków na koncie API)
 
 Źródło: dokumentacja `https://developers.tripo3d.ai/en/docs` (odczyt 20.12.2026 r.). Z niej wynika:
 
@@ -142,9 +142,16 @@ zapisać w repozytorium.
   0,10–0,30 USD, szkielet 0,25 USD, animacja 0,10 USD za sztukę;
 - pliki wynikowe zadań są usuwane z serwerów Tripo po 7 dniach.
 
-**Nie udało się ustalić**, czy abonament Tripo Studio (np. PRO) obejmuje korzystanie z API, czy
-konsola deweloperska ma osobne saldo — strona zadaje to pytanie w sekcji FAQ, ale odpowiedź nie
-była czytelna w pobranej treści. Sprawdź to w konsoli przed zleceniem większej partii.
+**Stan konta API (sprawdzono 20.12.2026 r. kluczem właściciela projektu):** uwierzytelnienie
+działa, `GET /v3/account/balance` zwróciło saldo **0 kredytów**, a próba zlecenia modelu
+(`POST /v3/generation/text-to-model`) została odrzucona: HTTP 403, kod 2010 „Insufficient
+balance". Nic nie zostało naliczone. Wniosek praktyczny: konto API wymaga osobnego doładowania
+w konsoli deweloperskiej; kredyty widoczne w Tripo Studio nie były dla tego klucza dostępne.
+Czy da się je przenieść albo powiązać — nie ustalono (odpowiedź w FAQ strony nie była czytelna).
+
+Szacunek kosztu wg cennika ze strony (do potwierdzenia w konsoli; skrypt wypisuje rzeczywisty
+koszt każdego zadania): etap pilotażowy (3 modele) ok. 0,30–0,60 USD; wszystkie 34 modele
+ok. 3,40–6,80 USD; szkielet i trzy animacje dla 8 postaci dodatkowo ok. 4,40 USD.
 
 Skrypt ma trzy tryby (wynik zawsze w `tools/tripo/_raw/`, dalej kroki 4–6 jak w ścieżce ręcznej):
 
@@ -168,7 +175,9 @@ python3 tools/tripo/tripo_generate.py --texture-kit colossus_seated
   w grze, a Tripo dodaje malaturę — to najtańsze i najbezpieczniejsze połączenie obu narzędzi;
 - **`--balance`**: stan konta API.
 
-Sprawdzono wyłącznie tryb `--dry-run`. W praktyce niepotwierdzone pozostają: nazwy pól wyniku
+Sprawdzono tryb `--dry-run`, odczyt salda i przyjęcie żądania generowania aż do kontroli salda
+(odrzucone z braku środków). Żadne zadanie nie zostało wykonane, więc niepotwierdzone pozostają:
+pobieranie wyniku, nazwy pól wyniku
 zadań szkieletu i animacji, nazwy klipów animacji w pliku GLB (gra szuka fragmentów `idle`, `walk`,
 `run`) oraz to, jak Tripo oteksturuje siatkę bez mapowania UV. Klucz podaje się w zmiennej
 `TRIPO_API_KEY`; nie wpisuj go do plików repozytorium ani do rozmowy z asystentem.

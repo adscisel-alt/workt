@@ -10,9 +10,10 @@ Trzy tryby:
   --balance        stan konta API (GET /v3/account/balance)
 
 STAN WERYFIKACJI: adresy, pola żądań i odpowiedzi porównano z dokumentacją
-https://developers.tripo3d.ai/en/docs (odczyt: 2026-12-20). Skrypt NIE BYŁ uruchamiany
-z prawdziwym kluczem — sprawdzono wyłącznie tryb --dry-run. Nie potwierdzono w praktyce:
-nazw pól wyniku zadań rig/retarget ani nazw klipów animacji w pliku GLB.
+https://developers.tripo3d.ai/en/docs (odczyt: 2026-12-20). Z prawdziwym kluczem zadziałał
+odczyt salda (--balance); żądanie generowania zostało odrzucone kodem 2010 (brak środków
+na koncie API), więc ŻADNE ZADANIE NIE ZOSTAŁO WYKONANE. Nie potwierdzono w praktyce:
+pobierania wyniku, nazw pól wyniku zadań rig/retarget ani nazw klipów animacji w pliku GLB.
 
 Klucz API tworzy się w konsoli deweloperskiej Tripo (developers.tripo3d.ai -> API Keys).
 API jest rozliczane za użycie (1 kredyt = 0,01 USD); nieudane zadania nie są obciążane.
