@@ -11,8 +11,11 @@
   polem `yaw_fix`. **Na prawdziwym pliku z Tripo żaden z tych kroków nie był jeszcze wykonany.**
 - Skrypty uruchamiano modułem `bpy` 5.3 w Pythonie, nie samodzielnym programem Blender.
 - Podmiana postaci (`assets/tripo/postacie/<wygląd>.glb`) jest zaimplementowana, ale nietestowana.
-- Wariant z API (`tools/tripo/tripo_generate.py`) pozostaje w repozytorium jako opcja; nie był
-  uruchamiany wobec prawdziwej usługi (opis na końcu).
+- Wariant z API (`tools/tripo/tripo_generate.py`) został 20.12.2026 r. przepisany na **API v3**
+  na podstawie dokumentacji `developers.tripo3d.ai`; **nie był uruchamiany z prawdziwym kluczem**
+  (opis na końcu).
+- Posągi, sfinksy, drzewa i postacie zostały dopracowane w Blenderze, więc modele z Tripo są
+  ulepszeniem, a nie warunkiem — najwięcej dadzą przy postaciach (szkielet, animacje) i rzeźbie.
 
 ## Zasada
 
@@ -126,10 +129,49 @@ zapisać w repozytorium.
 - Zasady licencjonowania wygenerowanych modeli w Twoim planie Tripo nie były weryfikowane —
   sprawdź je przed publikacją gry.
 
-## Wariant z API (opcjonalny, nieuruchamiany)
+## Wariant z API v3 (nieuruchamiany z prawdziwym kluczem)
 
-`tools/tripo/tripo_generate.py` zleca te same prompty przez interfejs API i zapisuje pliki do
-`tools/tripo/_raw/`; dalej kroki 4–6 są identyczne. Adres i pola żądań odtworzono z pamięci
-dokumentacji Tripo OpenAPI v2 — przed użyciem porównaj je z aktualną dokumentacją. Sprawdzono
-jedynie tryb `--dry-run`. Wymaga klucza API w zmiennej `TRIPO_API_KEY`; klucza nie wpisuj do
-plików repozytorium.
+Źródło: dokumentacja `https://developers.tripo3d.ai/en/docs` (odczyt 20.12.2026 r.). Z niej wynika:
+
+- adres bazowy to `https://openapi.tripo3d.ai/v3`; dawny punkt `POST /v2/openapi/task`, na którym
+  opierała się poprzednia wersja skryptu, został zastąpiony osobnymi punktami końcowymi;
+- uwierzytelnienie: nagłówek `Authorization: Bearer <klucz>`; klucz tworzy się w konsoli
+  deweloperskiej (`developers.tripo3d.ai` → API Keys) i jest pokazywany tylko raz;
+- rozliczenie za użycie w kredytach (1 kredyt = 0,01 USD); zadania nieudane i anulowane nie są
+  obciążane; cennik na stronie podaje m.in. tekst → model 0,10–0,20 USD, teksturowanie
+  0,10–0,30 USD, szkielet 0,25 USD, animacja 0,10 USD za sztukę;
+- pliki wynikowe zadań są usuwane z serwerów Tripo po 7 dniach.
+
+**Nie udało się ustalić**, czy abonament Tripo Studio (np. PRO) obejmuje korzystanie z API, czy
+konsola deweloperska ma osobne saldo — strona zadaje to pytanie w sekcji FAQ, ale odpowiedź nie
+była czytelna w pobranej treści. Sprawdź to w konsoli przed zleceniem większej partii.
+
+Skrypt ma trzy tryby (wynik zawsze w `tools/tripo/_raw/`, dalej kroki 4–6 jak w ścieżce ręcznej):
+
+```bash
+python3 tools/tripo/tripo_generate.py --balance
+```
+
+```bash
+python3 tools/tripo/tripo_generate.py --etap 1
+```
+
+```bash
+python3 tools/tripo/tripo_generate.py --texture-kit colossus_seated
+```
+
+- **tekst → model** (domyślny): `POST /v3/generation/text-to-model`, model `v3.1-20260211`;
+  dla postaci z `"rig": true` dodatkowo szkielet (`/v3/animations/rig`, `v3.0-20260909`) i animacje
+  `preset:idle`, `preset:walk`, `preset:run` w miejscu (`/v3/animations/retarget`);
+- **`--texture-kit`**: wysyła model z Blendera (`assets/kit/<nazwa>.glb`) i zleca samo
+  teksturowanie (`/v3/files`, `/v3/models/texture`). Kształt, wymiary i zwrot zostają takie jak
+  w grze, a Tripo dodaje malaturę — to najtańsze i najbezpieczniejsze połączenie obu narzędzi;
+- **`--balance`**: stan konta API.
+
+Sprawdzono wyłącznie tryb `--dry-run`. W praktyce niepotwierdzone pozostają: nazwy pól wyniku
+zadań szkieletu i animacji, nazwy klipów animacji w pliku GLB (gra szuka fragmentów `idle`, `walk`,
+`run`) oraz to, jak Tripo oteksturuje siatkę bez mapowania UV. Klucz podaje się w zmiennej
+`TRIPO_API_KEY`; nie wpisuj go do plików repozytorium ani do rozmowy z asystentem.
+
+Tripo udostępnia też narzędzie wiersza poleceń `tripo-cli` (logowanie kodem jednorazowym w
+przeglądarce, bez przepisywania klucza) — opisane w dokumentacji, tutaj **niewypróbowane**.
