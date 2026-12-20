@@ -4,7 +4,8 @@
 export/
 build/
 # Blender — podglądy kontrolne modeli
-tools/blender/_previews/
+tools/blender/_previews/*
+!tools/blender/_previews/.gdignore
 __pycache__/
 # Tripo — pobrane surowe pliki (przed dopasowaniem w Blenderze)
 tools/tripo/_raw/

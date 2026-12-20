@@ -115,6 +115,11 @@ w `facts_vs_fiction`.
   `radius` (zasięg rozmowy, domyślnie 3,2 m), `solid: false` (bez kolizji),
   `patrol` (lista kotwic do obchodu), `speed`.
 - `look` — nazwa gotowego wyglądu albo słownik: `{ "base": "pisarz", "skin": 2, "collar": "gold", "hold": "staff" }`.
+  Pola słownika: `garment` (`kilt_short`, `kilt_mid`, `kilt_royal`, `kilt_long`, `vizier`, `dress`, `robe`),
+  `garment_color`, `hair` (`bald`, `short`, `bob`, `long`, `tripartite`, `cap`, `headband`, `khepresh`, `nemes`),
+  `collar` (`none`, `gold`, `blue`), `crown` (`plumes`), `beard`, `sash`, `sash_color`, `armlets`,
+  `skin` (0–3 albo kolor), `trim` (lista kolorów lamówek szaty `robe`), `sex` (`"f"` — kobieca głowa i tułów),
+  `hold`, `hold_left` (rekwizyt w dłoni), `scale`.
 
 Gotowe wyglądy: `pisarz`, `urzednik`, `kaplan`, `arcykaplan`, `wezyr`, `mitanni`, `mitanni_sluga`, `robotnik`, `mieszczanin`, `kupiec`, `kobieta`, `zolnierz`, `wachlarzowy`, `przewoznik`, `faraon`, `krolowa`.
 

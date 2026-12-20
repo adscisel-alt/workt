@@ -16,6 +16,9 @@ list amarneński EA 23. Granica między faktem a fikcją: `docs/RZETELNOSC.md`.
 ![Przystań](docs/zrzuty/przystan.jpg)
 ![Dziedziniec słoneczny](docs/zrzuty/dziedziniec.jpg)
 ![Sala audiencyjna](docs/zrzuty/audiencja.jpg)
+![Aleja sfinksów](docs/zrzuty/sfinksy.jpg)
+![Postacie — dwór](docs/zrzuty/postacie_dwor.jpg)
+![Postacie — posłowie](docs/zrzuty/postacie_poslowie.jpg)
 
 ## Uruchomienie
 
@@ -62,6 +65,7 @@ scripts/core                   stan gry, flagi, punkty, wczytywanie i walidacja 
 scripts/world                  gracz, postacie, stacje wiedzy, przeprawy, materiały, modele
 scripts/ui                     interfejs (HUD, dialogi, karty, kodeks, menu)
 assets/kit                     44 modele proceduralne (GLB) wygenerowane w Blenderze
+assets/people                  biblioteka części postaci (głowy, peruki, korony, szaty, kończyny) z Blendera
 assets/tripo                   gniazdo na modele z Tripo 3D — zastępują modele z kit   → docs/TRIPO.md
 assets/textures, audio, fonts  tekstury i dźwięki proceduralne; kroje Cinzel i Alegreya (OFL)
 tools/blender                  generator modeli (bpy)
@@ -87,6 +91,14 @@ python tools/blender/build_kit.py            # wszystkie
 python tools/blender/build_kit.py obelisk sphinx_human --preview
 ```
 
+Postacie są składane w grze z części wymodelowanych w Blenderze (`assets/people/parts.glb`,
+33 części, ok. 15 tys. trójkątów łącznie) i barwione według nazw materiałów, więc jeden zestaw
+siatek obsługuje wszystkie wyglądy. Przebudowa biblioteki części:
+
+```bash
+python tools/blender/build_people.py --preview
+```
+
 ## Testy
 
 Kontrola scenariusza (odwołania, flagi, kotwice, punkty):
@@ -108,14 +120,27 @@ Zrzuty ekranu z kluczowych miejsc (wymaga okna; na serwerze: `xvfb-run`):
 godot --rendering-driver opengl3 --path . -- --scenario=egipt_poselstwo --skip_intro --run=res://tools/test/tour.gd --out=/tmp/zrzuty
 ```
 
+Przegląd postaci — wszystkie wyglądy z przodu, z tyłu, w zbliżeniach, w ruchu, w ukłonie
+i na siedząco (wymaga okna):
+
+```bash
+godot --rendering-driver opengl3 --path . -- --no_menu --run=res://tools/test/people_check.gd --out=/tmp/postacie
+```
+
 ## Stan i ograniczenia
 
 - Testowano w Godot 4.4.1 na Linuksie, **wyłącznie z programowym renderowaniem OpenGL**
   (renderer *Compatibility*). Nie testowano na karcie graficznej, w Windows/macOS, z padem
   ani w rendererze Forward+.
 - Dźwięki są syntetyczne i **nie były odsłuchiwane** (środowisko bez karty dźwiękowej).
-- Postacie to proste figury z brył z proceduralną animacją chodu — najsłabszy wizualnie element;
-  w pierwszej kolejności warto je zastąpić modelami z Tripo.
+- Postacie są składane z części wymodelowanych w Blenderze (twarz z oczami i brwiami, peruki,
+  korony, plisowane spódniczki, szaty, dłonie, stopy w sandałach), ale pozostają **stylizowane
+  i sztywne**: części nie mają szkieletu ani deformacji, tylko obracają się w stawach. Widać to
+  w barkach i łokciach, w długich szatach przy biegu (noga potrafi przebić tkaninę) oraz przy
+  ukłonie w szacie wezyra. Na siedząco długa szata jest zastępowana dwiema skróconymi kopiami.
+  Wymiana na modele z Tripo (ze szkieletem) nadal jest najsensowniejszym ulepszeniem.
+- Posągi, sfinksy, sykomora i palmy zostały dopracowane w Blenderze (twarze, nakrycia głowy,
+  dłonie i stopy, liście z listkami), ale to wciąż modele zastępcze o uproszczonej rzeźbie.
 - W repozytorium **nie ma żadnego modelu z Tripo 3D** — patrz `docs/TRIPO.md`.
 - Treść historyczna była sprawdzana tylko w anglojęzycznej Wikipedii i nie była recenzowana
   przez egiptologa — patrz `docs/RZETELNOSC.md`.
