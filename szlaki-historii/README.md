@@ -66,7 +66,7 @@ assets/tripo                   gniazdo na modele z Tripo 3D — zastępują mode
 assets/textures, audio, fonts  tekstury i dźwięki proceduralne; kroje Cinzel i Alegreya (OFL)
 tools/blender                  generator modeli (bpy)
 tools/textures, tools/audio    generatory tekstur i dźwięków
-tools/tripo                    potok Tripo 3D → Blender → Godot
+tools/tripo                    potok Tripo 3D → Blender → Godot (prompty: docs/TRIPO_PROMPTY.md)
 tools/test                     testy automatyczne
 tools/validate_scenario.py     kontrola scenariusza bez uruchamiania gry
 ```
